@@ -1,14 +1,1 @@
-批次接續修正（沿用v94.22前端）
-覆蓋 update_all.py、refresh_until_complete.py、.github/workflows/daily-cache.yml。
-必須保留 .github/workflows 路徑，不能只上傳根目錄檔案。
-上傳後手動 Run workflow 一次 Daily FinMind Cache Refresh。
-
-一次啟動自動接續每批40檔；額度限制等65分鐘再試。等待時間是重試間隔，不保證供應商額度已重置。
-最多30批、循環約3小時，工作上限210分鐘；持續無進度會停止並報錯。
-每批保存本地快取，正常退出循環後推送已取得資料；失敗批次不再顯示整輪成功。
-下一次從已保存進度接續。GitHub整個工作被強制取消／逾時仍可能無法推送最後進度。
-補抓已完成行情但缺最近5日法人資料的股票。
-原21點至隔日06點排程保留作備援。GitHub仍可能延遲首次啟動，無法保證指定時刻一定啟動。
-不修改選股規則、財報門檻、股票池或既有快取。
-財報仍依原每次最多40檔更新；財報本身缺漏及新上市歷史不足不在本修正中補造。
-9項更新測試通過：接續8批、額度等待、無進度中止、法人待補、行情補齊與模型重建。
+僅DNS修正。上傳runner_dns.py及.github/workflows內兩個yml，保持原路徑。不要上傳上一版market_trend.py或refresh_state.py。原生DNS失敗時透過加密DNS備援查詢即時IP，僅寫入該次臨時runner的hosts；保留TLS驗證。兩個公開DNS均失敗則明確報錯。上傳後Run workflow啟動新作業，不要重跑舊提交。需由GitHub實際執行驗證該環境連通性。
