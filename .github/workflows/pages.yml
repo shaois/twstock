@@ -63,6 +63,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Recover source DNS if needed
+        run: python3 runner_dns.py
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
